@@ -2,6 +2,8 @@
 
 CAFU defines the following layers based on the rules of Clean Architecture.
 
+Based on the interpretation of the author [@monry](https://github.com/monry), I declare the interfaces and classes necessary to realize Clean Architecture on Unity.
+
 ## Presentation / View
 
 It is a layer for **doing processing which directly interacts with the user such as visual control and input event processing**.
