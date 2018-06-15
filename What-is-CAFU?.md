@@ -8,6 +8,6 @@ Based on the interpretation of the author [@monry](https://github.com/monry), I 
 
 See [this wiki](CAFU---Layer-Definition)
 
-# Data, Event flow
+# Data, Process flow
 
 See [this wiki](CAFU---Data,-Process-flow)
