@@ -8,7 +8,7 @@
 
 # Japanese
 
-* [Home](Home-(Japanese))
+* [ホーム](%E3%83%9B%E3%83%BC%E3%83%A0)
 * [Clean Architecture とは？](Clean-Architecture-%E3%81%A8%E3%81%AF%EF%BC%9F)
 * [CAFU とは？](CAFU-%E3%81%A8%E3%81%AF%EF%BC%9F)
     * [レイヤー定義](%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC%E5%AE%9A%E7%BE%A9)
