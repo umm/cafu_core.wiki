@@ -12,7 +12,7 @@ As the main responsibility, when an event occurs, notify Presenter of that fact 
 
 Ideally, you should not know about other views than child elements.
 
-### responsibility
+### Responsibility
 
 * Drawing elements to be displayed on the screen etc.
     * Example: Subscribe to a stream in which the number of seconds is notified when the time advances one second, and draw Sprite corresponding to the current number of seconds on the screen
@@ -37,7 +37,7 @@ This is a layer for **connecting View and UseCase**.
 We will bridge the execution of the method of UseCase which should be used by receiving the instruction from View.
 In addition, we will also receive a stream informed of Model etc. from UseCase and bridge the view so that View can subscribe.
 
-### responsibility
+### Responsibility
 
 * Determine and use the UseCase to call for any event
     * Example: Close button Call up the method that closes the screen of UseCase which controls the screen transition with respect to the invocation of the tap method
@@ -59,7 +59,7 @@ Also responsible for requesting data acquisition from Presenter, it converts Ent
 
 It is a place to implement as the foundation of the product and it is vital to narrow down appropriately the responsibilities given to the class itself according to the principle of single responsibility.
 
-### responsibility
+### Responsibility
 
 * Perform necessary calculations according to instructions from Presenter
     * Example: Initialize the time management model with the initial value of 30 seconds for the call to start the countdown timer of 30 seconds and subtract the difference seconds per frame
@@ -85,7 +85,7 @@ As far as fundamentalism is concerned, View should not directly touch an instanc
 
 It is worth noting that rewriting the value of Model is the role of UseCase, so it is a safe design not to directly operate View.
 
-### responsibility
+### Responsibility
 
 * Provide properties to hold processing result of UseCase
 * Provide IObservable for monitoring changes in View
@@ -103,7 +103,7 @@ Receive a command from UseCase, build an instance of Model or Entity.
 
 It is a layer installed so as not to modify the UseCase layer with respect to change of external data.
 
-### responsibility
+### Responsibility
 
 * Convert Model to Entity
 * Convert Entity to Model
@@ -123,7 +123,7 @@ It is annoying whether or not to belong to which layer, but since there are not 
 
 There may be just an interface-like Repository that only interacts with a single DataStore, and there may be Repositories that interact with multiple DataStores depending on the situation.
 
-### responsibility
+### Responsibility
 
 * Get Entity from DataStore
     * It does not know what kind of means DataStore is acquiring
@@ -146,7 +146,7 @@ The Entity layer is not a direct interface with external services that hold exte
 
 It is a layer for expressing the structure of external data to the last, and the DataStore layer which will be described later is in charge of interaction with the external system.
 
-### responsibility
+### Responsibility
 
 * Structure and manage the data handled by the external system
 
@@ -160,7 +160,7 @@ It is a layer that acquires data from an external system, constructs an instance
 
 I know how to talk to the external system and it is the only layer that connects the world in the product and the outside world.
 
-### responsibility
+### Responsibility
 
 * Interact with external systems, construct instances of Entity, and persist instances of Entity
     * Example: Deserialize a string in JSON format obtained from the server to an instance of Entity
