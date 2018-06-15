@@ -1,5 +1,5 @@
 * [Home](.)
 * [What is Clean Architecture?](What-is-Clean-Architecture%3F)
 * [What is CAFU?](What-is-CAFU%3F)
-    * [Layer Definition](CAFU---Layer-Definition)
-    * [Data, Process flow](CAFU---Data,-Process-flow)
+    * [Layer Definition](Layer-Definition)
+    * [Data, Process flow](Data,-Process-flow)
