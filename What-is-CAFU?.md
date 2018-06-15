@@ -1,7 +1,7 @@
 # What is CAFU?
 
 CAFU is an architectural framework implementing Clean Architecture for Unity.
-It is abbreviation for Clean Architecture For Unity and it reads "Ka Fu".
+
 Based on the interpretation of the author [@monry](https://github.com/monry), I declare the interfaces and classes necessary to realize Clean Architecture on Unity.
 
 # Layer definition
@@ -11,7 +11,9 @@ CAFU defines the following layers based on the rules of Clean Architecture.
 ## Presentation / View
 
 It is a layer for **doing processing which directly interacts with the user such as visual control and input event processing**.
+
 As the main responsibility, when an event occurs, notify Presenter of that fact or draw a Model etc. according to the drawing instruction notified from Presenter.
+
 Ideally, you should not know about other views than child elements.
 
 ### responsibility
@@ -35,6 +37,7 @@ Ideally, you should not know about other views than child elements.
 ## Presentation / Presenter
 
 This is a layer for **connecting View and UseCase**.
+
 We will bridge the execution of the method of UseCase which should be used by receiving the instruction from View.
 In addition, we will also receive a stream informed of Model etc. from UseCase and bridge the view so that View can subscribe.
 
@@ -55,7 +58,9 @@ In addition, we will also receive a stream informed of Model etc. from UseCase a
 It is a layer for **describing business logic**.
 
 In response to instructions from Presenter, calculations are performed according to the requirements of the application, and the model held as a state is operated.
+
 Also responsible for requesting data acquisition from Presenter, it converts Entity received from Repository into Model via Translator and returns it.
+
 It is a place to implement as the foundation of the product and it is vital to narrow down appropriately the responsibilities given to the class itself according to the principle of single responsibility.
 
 ### responsibility
@@ -77,8 +82,11 @@ It is a place to implement as the foundation of the product and it is vital to n
 ## Domain / Model
 
 It is a layer for **handling data affecting drawing**.
+
 If the View receives a model that has a stream (ReactiveProperty, etc.) that informs you of the value change as a property through the Presenter, you can receive the updating by UseCase on the View side while keeping the join sparse.
+
 As far as fundamentalism is concerned, View should not directly touch an instance of Model, but if you do it strictly here, the number of Presenter's methods will be tremendously enormous, so I assume that it is acceptable as the author think.
+
 It is worth noting that rewriting the value of Model is the role of UseCase, so it is a safe design not to directly operate View.
 
 ### responsibility
@@ -94,7 +102,9 @@ None.
 ## Domain / Translator
 
 This is a layer for **converting Model and Entity to each other**.
+
 Receive a command from UseCase, build an instance of Model or Entity.
+
 It is a layer installed so as not to modify the UseCase layer with respect to change of external data.
 
 ### responsibility
@@ -112,7 +122,9 @@ It is a layer installed so as not to modify the UseCase layer with respect to ch
 ## Domain / Repository
 
 It is a layer that bridges between UseCase and DataStore.
+
 It is annoying whether or not to belong to which layer, but since there are not a lot of judgment processing etc. related to business logic, I belong to the Domain layer.
+
 There may be just an interface-like Repository that only interacts with a single DataStore, and there may be Repositories that interact with multiple DataStores depending on the situation.
 
 ### responsibility
@@ -131,8 +143,11 @@ There may be just an interface-like Repository that only interacts with a single
 ## Data / Entity
 
 This layer is for **structuring and managing data outside the game**.
+
 Stored in this layer is data provided by any external data such as local storage · Web API · object storage · mBaaS database.
+
 The Entity layer is not a direct interface with external services that hold external data.
+
 It is a layer for expressing the structure of external data to the last, and the DataStore layer which will be described later is in charge of interaction with the external system.
 
 ### responsibility
@@ -146,6 +161,7 @@ None.
 ## Data / Entity
 
 It is a layer that acquires data from an external system, constructs an instance of Entity, and stores and persists an instance of Entity in an external system.
+
 I know how to talk to the external system and it is the only layer that connects the world in the product and the outside world.
 
 ### responsibility
