@@ -22,7 +22,7 @@ On the other hand, the following disadvantages can occur.
 
 * The number of class interfaces increases
 
-The disadvantage is relaxed to some extent by [`@umm/cafu_generator`](https://github.com/umm-projects/cafu_generator).
+~~The disadvantage is relaxed to some extent by [`@umm/cafu_generator`](https://github.com/umm-projects/cafu_generator).~~ `@umm/cafu_generator` is only supported v2.
 
 # Compatible products / Not compatible products
 
