@@ -2,8 +2,9 @@
 
 CAFU では Clean Architecture のルールに基づいて以下のレイヤーを定義しています。
 
-* Entity
 * Domain
+    * Entity
+    * Structure
     * UseCase
     * Translator
 * Presentation
@@ -12,14 +13,24 @@ CAFU では Clean Architecture のルールに基づいて以下のレイヤー�
 * Data
     * Repository
     * DataStore
+* Other
+    * Resolver
 
 クラス図として表現すると以下のようになります。
 
-![class diagram](https://user-images.githubusercontent.com/838945/44636925-3e26bb80-a9e9-11e8-9831-69ca08897fda.png)
+![class diagram](./images/class-diagram.png)
 
-## Entity
+Entity や Structure や Translator の関係は以下のようになります。
 
-**ゲーム外部のデータ (Data Entity) を構造化して管理** したり **描画に作用するデータ (Presentation Entity) を取り扱う** ためのレイヤーです。
+![entity, structure and translator](./images/entity-structure-translator.png)
+
+## Domain &gt; Entity
+
+****
+
+## Domain &gt; Structure
+
+**アプリケーション外部のデータ (Data Entity) を構造化して管理** したり **描画に作用するデータ (Presentation Entity) を取り扱う** ためのレイヤーです。
 
 ローカルストレージ・Web API・オブジェクトストレージ・mBaaS データベースなど、あらゆる外部データが提供するデータをこのレイヤーに格納します。
 Entity レイヤーは外部データを保持する外部サービスとの直接的なインタフェースではありません。
@@ -43,7 +54,7 @@ Entity レイヤーは外部データを保持する外部サービスとの直�
 
 なし。
 
-## Domain / UseCase
+## Domain &gt; UseCase
 
 **ビジネスロジックを記述する** ためのレイヤーです。
 
@@ -72,11 +83,11 @@ Presenter を経由して送られてくる View からのイベントに対し�
     * 例: タッチイベント通知用 Observable を購読
     * 例: Presentation レイヤー用に変換した Entity を描画させるために渡す
 * UseCase レイヤーに定義された Repository 用 interface
-    * Repository が依存すべき抽象が持つ処理を呼び出す
+* Repository が依存すべき抽象が持つ処理を呼び出す
     * 例: 外部データ読み込み用 Observable を購読
     * 例: Data レイヤー用に変換した Entity を保存させるために渡す
 
-## Domain / Translator
+## Domain &gt; Translator
 
 **Presentation Entity と Data Entity を相互に変換する** ためのレイヤーです。
 UseCase からの命令を受けて、必要なインスタンスを構築します。
@@ -94,7 +105,7 @@ UseCase からの命令を受けて、必要なインスタンスを構築しま
 * Data Entity
     * 0個以上の Presentation Entity やプリミティブな値を基にして、Data Entity を構築します
 
-## Presentation / Presenter
+## Presentation &gt; Presenter
 
 **View と UseCase を繋ぐ** ためのレイヤーです。
 UseCase からの命令を受けて利用すべき View の Observable を返す、という橋渡しを行います。
@@ -114,7 +125,7 @@ UseCase からの命令を受けて利用すべき View の Observable を返す
 * Presenter レイヤーに定義された View 用 interface
     * UseCase から渡されたデータを View に橋渡しする
 
-## Presentation / View
+## Presentation &gt; View
 
 **見た目の制御や入力イベント処理などのユーザと直接的に対話する** 処理を行うためのレイヤーです。
 主な責務としては、イベントが発生した際にその旨を Presenter に通知したり、 Presenter から通知された描画命令に従い Presentation Entity などを描画します。
@@ -136,7 +147,7 @@ UseCase からの命令を受けて利用すべき View の Observable を返す
 * Presentation Entity
     * 描画に関わるデータのまとまりとして Presenter から渡される
 
-## Domain / Repository
+## Domain &gt; Repository
 
 **UseCase と DataStore を繋ぐ** ためのレイヤーです。
 単一の DataStore とやり取りをするだけの単なるインタフェース的な Repository もあれば、状況に応じて複数の DataStore とやり取りする Repository も存在し得ます。
@@ -156,7 +167,7 @@ UseCase からの命令を受けて利用すべき View の Observable を返す
     * 複数の DataStore を条件に応じて切り替えつつ取り扱う
     * 例: 「ローカルストレージ DataStore に問い合わせて、キャッシュがあるならそれを使い、キャッシュしていないならば WebAPI DataStore から取得する」
 
-## Data / DataStore
+## Data &gt; DataStore
 
 外部システムからデータを取得し Data Entity のインスタンス構築に必要なデータを取得したり、Data Entity によってもたらされるデータを外部システムに保存・永続化するレイヤーです。
 外部システムとの対話の仕方を知っており、プロダクトの中の世界と外の世界を繋ぐ唯一のレイヤーとなります。
