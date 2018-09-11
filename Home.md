@@ -1,4 +1,6 @@
-# What CAFU will solve?
+# Welcome CAFU :tada:
+
+## What CAFU will solve?
 
 Have you ever had the following troubles in scripting with Unity?
 
@@ -9,7 +11,7 @@ Have you ever had the following troubles in scripting with Unity?
 
 CAFU was born to solve "there is" in such Unity product development.
 
-# Advantages / Disadvantages of introducing
+## Advantages / Disadvantages of introducing
 
 By introducing CAFU, you can enjoy the following benefits.
 
@@ -24,7 +26,7 @@ On the other hand, the following disadvantages can occur.
 
 ~~The disadvantage is relaxed to some extent by [`@umm/cafu_generator`](https://github.com/umm-projects/cafu_generator).~~ `@umm/cafu_generator` is only supported v2.
 
-# Compatible products / Not compatible products
+## Compatible products / Not compatible products
 
 Products compatible with CAFU are products with the following characteristics.
 

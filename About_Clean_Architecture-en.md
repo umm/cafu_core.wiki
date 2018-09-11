@@ -6,7 +6,7 @@ Clean Architecture proposed by [Uncle Bob](https://en.wikipedia.org/wiki/Robert_
 
 Represented by [Hexagonal Architecture](http://alistair.cockburn.us/Hexagonal+architecture) and [Onion Architecture](http://jeffreypalermo.com/blog/the-onion-architecture-part-1/) It is a kind of Layered Architecture and is an architecture that strongly considers separation of software by layers.
 
-# Rule
+## Rule
 
 Clean Architecture defines the following rules.
 
@@ -15,15 +15,15 @@ Clean Architecture defines the following rules.
 * Use a method based on [Dependency Inversion Principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle) for layer dependency resolution
 * The number of layers is indeterminate
 
-# Separate layers
+## Separate layers
 
-## Domain
+### Domain
 
 The Clean Architecture requires that business logic be separated properly.
 
 By describing the class according to the role as UseCase and maintaining a mutual relationship, it is expected that we can suppress the influence on other layers.
 
-## Data
+### Data
 
 We define a variety of data structures such as data related to drawing of UI and data brought from external DB as classes and structures.
 

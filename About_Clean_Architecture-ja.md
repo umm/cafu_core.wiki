@@ -6,7 +6,7 @@ Clean Architecture は 2012年8月に [8th Light のブログ](https://8thlight.
 
 [Hexagonal Architecture](http://alistair.cockburn.us/Hexagonal+architecture) や [Onion Architecture](http://jeffreypalermo.com/blog/the-onion-architecture-part-1/) に代表される Layered Architecture の一種で、レイヤーによるソフトウェアの分離を強く意識したアーキテクチャです。
 
-# ルール
+## ルール
 
 Clean Architecture は以下のようなルールを定義しています。
 
@@ -15,15 +15,15 @@ Clean Architecture は以下のようなルールを定義しています。
 * レイヤー間の依存解決には [依存性逆転の原則](https://en.wikipedia.org/wiki/Dependency_inversion_principle) に基づいた手法を用いる
 * レイヤーの数は不定である
 
-# レイヤーの分離
+## レイヤーの分離
 
-## Domain
+### Domain
 
 Clean Architecture ではビジネスロジックの分離を適切に行うことが求められます。
 
 UseCase として役割に応じたクラスを記述し互いに疎な関係を保つことで、他のレイヤーへの影響をおさえることが期待出来ます。
 
-## Data
+### Data
 
 UI の描画にまつわるデータや、外部 DB からもたらされるデータなど、多用なデータ構造をクラスや構造体として定義します。
 
