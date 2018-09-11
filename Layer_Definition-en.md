@@ -18,11 +18,11 @@ CAFU defines the following layers based on the rules of Clean Architecture.
 
 The class diagram is as below.
 
-![class diagram](./images/class-diagram.png)
+![basic](./images/class_diagrams/basic.png)
 
 The relations of Entity, Structure and Translator as below.
 
-![entity, structure and translator](./images/entity-structure-translator.png)
+![entity, structure and translator](./images/class_diagrams/entity_structure_translator.png)
 
 ## Domain &gt; Entity
 

@@ -18,11 +18,11 @@ CAFU では Clean Architecture のルールに基づいて以下のレイヤー�
 
 クラス図として表現すると以下のようになります。
 
-![class diagram](./images/class-diagram.png)
+![basic](./images/class_diagrams/basic.png)
 
 Entity や Structure や Translator の関係は以下のようになります。
 
-![entity, structure and translator](./images/entity-structure-translator.png)
+![entity, structure and translator](./images/class_diagrams/entity_structure_translator.png)
 
 ## Domain &gt; Entity
 
